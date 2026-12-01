@@ -195,3 +195,25 @@ curl http://machine_ip/uploads/
 ```
 curl -X OPTIONS http://machine_ip/ -sv 2>&1 | grep "Allow:"
 ```
+- If allow header includes PUT or DELETE without any authentication requirement, unauthenticated file upload is possible
+
+## Misconfiguration 3: web.config Exposure
+- **web.config** is the ASP.NET application configuration file which contains database connection strings, API keys, SMTP credentials, encryption keys and application settings
+- IIS normally blocks **.config** files via request filtering rule or handler mapping that returns a 404
+- If that rule is removed or MIME mapping is added incorrectly, **web.config** becomes downloadable
+```
+curl http://machine_ip/web.config
+```
+
+## Misconfiguration 4: Verbose Error Messages
+- IIS in development mode returns full .NET stack traces when an application error occurs and traces expose path
+```
+C:\inetpub\wwwroot\App\Controllers\AccountController.cs
+```
+- In production, customErrors settings in web.config should be set to On to replace stack traces with a generic error page
+```
+<system.web>
+    <customErrors mode="On">
+</system.web>
+```
+- When customErrors is off, triggering any application error returns a full stack trace to all callers, local and remote
