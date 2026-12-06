@@ -217,3 +217,31 @@ C:\inetpub\wwwroot\App\Controllers\AccountController.cs
 </system.web>
 ```
 - When customErrors is off, triggering any application error returns a full stack trace to all callers, local and remote
+- The ASP.NET default is **RemoteOnly**, which protects remote callers but still exposes traces to localhost
+
+## Misconfiguration 5: trace.axd Left enabled
+- ASP.NET includes a built-in diagnostic handler at **trace.axd**, which enabled, visiting **http://target/trace.axd** returns the application trace log for recent requests
+- This log can include HTTP headers, form values, session state, cookies, and internal timing data for every recent request to the application
+- To check accessible
+    ```
+    curl http://target_ip/trace.axd
+    ```
+- In production **trace.axd** should be disabled by setting **<trace enabled="false"/>** in **web.config** but some older IIS deployments leave it on because it was enabled during development and never turned off before going live
+
+## Misconfiguration 6: TRACE method enabled
+- HTTP **TRACE** method is different from ASP.NET **trace.axd** handler
+- In production, it serves no legitimate purpose and can enable Cross-Site Tracing(XST) attacks
+- To check **TRACE** is enabled
+    ```
+    curl -X TRACE http://machine_ip -sv
+    ```
+- Modern browser block **TRACE** in XMLHttpRequest, which eliminated the XST attack vector in practice
+
+## Misconfiguration 7: Application pool running as a privileged account
+- Default AppPooll identity **ApplicationPoolIdentity** is low privilege
+- Sometimes administrators configure AppPools to run as **SYSTEM**, **Administrator**, or domain admin account often to avoid permission errors on file shares or databases
+- Check ASPX shell from previous task 5 for AppPool identity 
+    ```
+    curl "http://machine_ip/webdav/cmd.aspx?cmd=whoami"
+    ```
+    
