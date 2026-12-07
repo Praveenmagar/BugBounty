@@ -244,4 +244,31 @@ C:\inetpub\wwwroot\App\Controllers\AccountController.cs
     ```
     curl "http://machine_ip/webdav/cmd.aspx?cmd=whoami"
     ```
-    
+
+
+# Automation
+- Above all were manual method, Nmap's NSE lets you run all of them in a single scan pass
+![nmap_auto](/images/Tryhackme/nmapnse.png)
+
+## Service Version Detection
+- Start with version scan before running scripts
+    ```
+    nmap -sV -p 80 machine_ip
+    ```
+
+## Enumerating HTTP Methods
+- **http-methods** script automates the **OPTIONS** request you ran manually
+```
+nmap --script http-methods -p 80 machine_ip
+```
+
+## Detecting WebDAV
+```
+nmap --script http-webdav-scan -p 80 machine_ip
+```
+- Although scan returns **WebDAV type: Unknown**, but WebDAV is clearly confirmed by the presence of WebDAV specific verbs in Public options line: PROPFIND, PROPPATCH, MKCOL, COPY, MOVE, LOCK, and UNLOCK 
+
+## Identifying authentication requirements
+- The **http-ntlm-info** script sends a request to WebDAV path and extracts detailed information from the NTLM challenge response, confirming both authentication type and machine details
+    ```
+    nmap --script http-ntlm-info --script-args http-ntlm-info.root=/webdav/ -p 80 machine_ip
