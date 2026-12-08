@@ -50,3 +50,7 @@
 
 ## Internal SOC vs MSSP(Managed Security Services Provider)
 ![socvsmssp](/images/Tryhackme/socvsmssp.png)
+
+
+## Final challenge output
+![bluerole](/images/Tryhackme/blueteam.png)
