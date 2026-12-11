@@ -20,5 +20,24 @@
 
 ## Defending Humans
 - Defending threats involves two key tasks
-    1. Mitigation 
+    1. Mitigation: reducing chance of attacks by training employees or deploying a good anti-phishing  
     2. Detection
+    ![Defendinghuman](/images/Tryhackme/defendinghuman.png)
+
+
+## Practical
+![practical](/images/Tryhackme/practical1.png)
+
+![practical](/images/Tryhackme/practical2.png)
+
+![practical](/images/Tryhackme/practical3.png)
+
+![practical](/images/Tryhackme/practical4.png)
+
+![practical](/images/Tryhackme/practical5.png)
+
+![practical](/images/Tryhackme/practical6.png)
+
+![practical](/images/Tryhackme/practical7.png)
+
+![practical](/images/Tryhackme/practical8.png)
